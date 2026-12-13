@@ -1,0 +1,49 @@
+# Deploy Social Hub to Render as a public web service (runs 24/7).
+# 1. Push this repo to a git remote (e.g. GitHub).
+# 2. Render -> New -> Blueprint -> pick the repo. Render auto-builds the
+#    Docker image and deploys. Then add a persistent disk to keep uploads.
+#
+# Docs: https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: social-hub
+    runtime: image            # use our Dockerfile
+    plan: starter             # free tier available: use plan: free for testing
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .          # build from the repo root (needs frontend/ + backend/)
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12"
+      # Secrets - set these in Render's dashboard (they go into the container):
+      - key: AGNES_API_KEY
+        sync: false
+      - key: GOOGLE_CLIENT_ID
+        sync: false
+      - key: GOOGLE_CLIENT_SECRET
+        sync: false
+      - key: TIKTOK_CLIENT_KEY
+        sync: false
+      - key: TIKTOK_CLIENT_SECRET
+        sync: false
+      - key: INSTAGRAM_CLIENT_ID
+        sync: false
+      - key: INSTAGRAM_CLIENT_SECRET
+        sync: false
+      # Base URL = your Render public URL (fill after first deploy),
+      # so OAuth redirect works on the phone:
+      - key: SOCIAL_HUB_BASE_URL
+        sync: false
+      # Frontend + uploads paths (match the Dockerfile layout):
+      - key: SOCIAL_HUB_FRONTEND_DIR
+        value: /app/frontend
+      - key: SOCIAL_HUB_UPLOAD_DIR
+        value: /app/uploads
+      - key: AUTO_POST_REPLIES
+        value: "0"
+
+    # Persist videos so they survive redeploys / restarts:
+    #   Render -> your service -> Disk -> Attach a Disk (e.g. 512 MB), mount at /app/uploads
+    # (Render can't provision disks purely from the Blueprint; attach it in the UI once.)

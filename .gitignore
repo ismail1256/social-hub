@@ -1,0 +1,17 @@
+# Secrets
+.env
+*.db
+*.sqlite3
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Uploads & artifacts
+backend/uploads/
+out/
+
+# Node
+node_modules/

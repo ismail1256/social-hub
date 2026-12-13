@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0f1117" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>Social Hub</title>
+<link rel="manifest" href="/manifest.json" />
+<link rel="stylesheet" href="/styles.css" />
+<link rel="stylesheet" href="/workflows.css" />
+</head>
+<body>
+  <!-- ===== App shell ===== -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">◆</span>
+      <h1>Social&nbsp;Hub</h1>
+    </div>
+    <div class="top-actions" id="aiPill">
+      <span class="dot" id="aiDot"></span><span id="aiLabel">AI</span>
+    </div>
+  </header>
+
+  <main class="screen" id="screen"></main>
+
+  <!-- ===== Bottom nav ===== -->
+  <nav class="bottomnav">
+    <button data-view="dashboard" class="nav-btn active">
+      <span class="icn">🏠</span><span>Home</span>
+    </button>
+    <button data-view="connect" class="nav-btn">
+      <span class="icn">🔗</span><span>Connect</span>
+    </button>
+    <button data-view="upload" class="nav-btn">
+      <span class="icn">📤</span><span>Upload</span>
+    </button>
+    <button data-view="comments" class="nav-btn">
+      <span class="icn">💬</span><span>Comments</span>
+    </button>
+    <button data-view="workflows" class="nav-btn">
+      <span class="icn">⚙️</span><span>Automate</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="toast"></div>
+  <script src="/app.js"></script>
+  <script src="/workflows.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.git
+__pycache__
+*.pyc
+.venv
+venv
+backend/.env
+backend/*.db
+backend/uploads
+node_modules
+frontend/icon-*.png
